@@ -1,51 +1,40 @@
-# Ändra aviseringar
+# Aviseringar om ändringar
 
-När något i ditt bibliotek ändras, bör anslutna appar märka det utan att du trycker på uppdatera —
-och utan att med några sekunders mellanrum fråga UMS om något hänt. UPnP löser detta med
-prenumerationer: en app anmäler sitt intresse en gång och UMS berättar när det kommer nyheter.
+När något ändras i biblioteket ska anslutna appar få veta det utan att du behöver uppdatera vyn och utan att apparna behöver fråga UMS med några sekunders mellanrum. UPnP löser detta med prenumerationer. Appen registrerar sig en gång och UMS meddelar den när något ändras.
 
-Detta fungerar i båda riktningarna, och de två styrs separat.
+Aviseringarna går åt båda hållen. Du kan ställa in varje riktning för sig.
 
-## Vad UMS tillkännager om ditt bibliotek
+## Vad UMS meddelar om biblioteket
 
-UMS publicerar två delar av information när biblioteket ändras:
+När biblioteket ändras skickar UMS två uppgifter:
 
-- en **räknare** som går upp vid varje förändring, som talar om för en prenumerant att något hänt
-- en **lista över behållarna som ändrats**, som berättar vad
+- en **räknare** som ökar vid varje ändring och visar att något har hänt
+- en **lista över ändrade behållare** som visar var ändringarna har skett
 
-Den andra är det som håller saker och ting snabbt. En app som lär sig bara "något förändrats" måste
-ladda om; en som lär sig att "den här mappen har ändrats" laddar om den mappen och lämnar resten ifred.
+Det är listan som gör uppdateringen snabb. En app som bara får veta att något har ändrats måste läsa in allt på nytt. Om appen får veta vilken mapp som har ändrats räcker det att läsa om den mappen.
 
-Båda meddelas högst några gånger per sekund. En skanning som importerar tusen filer därför
-producerar inte tusen aviseringar — ändringarna samlas in och rapporteras som en handfull
-meddelanden.
+Båda uppgifterna skickas högst några gånger per sekund. Om en genomsökning importerar tusen filer samlar UMS därför ändringarna i några få meddelanden i stället för att skicka tusen aviseringar.
 
-Typiska ögonblick när detta händer:
+Du får exempelvis en avisering när
 
-- en fil visas i eller försvinner från en delad mapp
+- en fil tillkommer i eller försvinner från en delad mapp
 - du [redigerar en spellista](./playlist-editing) från en kontrollpunkt
-- du betygsätter något, eftersom det ändrar vad betygsmapparna innehåller
-- konstverk läggs till för en station eller en mapp
+- du betygsätter något och därmed ändrar innehållet i betygsmapparna
+- en station eller mapp får en omslagsbild
 
-Om din app agerar på nyheterna är upp till appen. De flesta uppdaterar vyn du tittar på; några
-använd endast informationen när du öppnar en mapp igen. Om en förändring inte visas, är det värt
-öppna mappen på nytt innan du antar att den inte levererades.
+Varje app avgör själv vad den gör med aviseringen. De flesta appar uppdaterar vyn du har öppen. Vissa använder uppgifterna först när du öppnar en mapp igen. Om en ändring inte syns kan du prova att öppna mappen igen för att se om aviseringen kom fram.
 
-## Vad UMS lyssnar på på dina spelare
+## Vilka meddelanden UMS tar emot från dina spelare
 
-Den andra riktningen är att UMS prenumererar på dina **spelare**, så att det kan visa vad de gör —
-vad som spelas, om de är pausade, hur högljudda de är — och erbjuder kontroller för dem.
+I den andra riktningen prenumererar UMS på meddelanden från dina **spelare**. Då kan UMS visa vad som spelas, om uppspelningen är pausad och vilken volym som är inställd. Du kan också styra spelarna från UMS.
 
 ```
 # Följ spelarna på nätverket. På som standard.
 upnp_subscribe_services = TRUE
 ```
 
-Lämna detta på när UMS är platsen du styr uppspelningen från.
+Låt inställningen vara på om du styr uppspelningen från UMS.
 
-Stäng av den när uppspelningen drivs av en separat kontrollpunkt. I det arrangemanget har UMS nr
-företag som följer och hävdar kontroll över spelarna: kontrollpunkten gör det, och två
-partier som styr samma enhet är ett bra sätt att få förvirrande resultat. Att stänga av detta gör
-UMS håller händerna borta och servar helt enkelt media.
+Stäng av den om du styr uppspelningen från en separat kontrollpunkt. I det fallet är det kontrollpunkten som ska följa och styra spelarna. Om både UMS och kontrollpunkten försöker styra samma spelare kan resultatet bli svårförutsägbart. När inställningen är av levererar UMS bara medierna och överlåter styrningen till kontrollpunkten.
 
-Se [Två-box och tre-box setups](./control-point-setups) för hur det arrangemanget ser ut.
+Se [System med två eller tre enheter](./control-point-setups) för exempel.
