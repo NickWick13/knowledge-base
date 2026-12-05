@@ -2,36 +2,36 @@
 sidebar_position: 4
 ---
 
-# Historia
+# Historik
 
 ## Översikt
 
-Vi började 2012 som en gaffel av PS3 Media Server, som var en av de mest populära och högt rankade medieservrarna som finns. Vår grundare, SubJunk, var också en utvecklare av det projektet. På den tiden var det helt enkelt en DLNA-mediaserver, med ett mycket enklare GUI och en uppsättning funktioner.
+UMS startade 2012 som en förgrening av PS3 Media Server, en av de mest populära och uppskattade medieservrarna på den tiden. Vår grundare SubJunk var även med och utvecklade PS3 Media Server. Då var UMS en renodlad DLNA-medieserver med ett enklare gränssnitt och färre funktioner.
 
-Det gjorde sitt enkla jobb bra, men vi har tagit UMS i nya riktningar och till nya höjder.
+Den skötte sin uppgift väl, och sedan dess har vi utvecklat UMS vidare i nya riktningar.
 
-För en översikt över ändringarna i den senaste versionen, se [What's New in V16](./whats-new-in-v16)
+Se [Nyheter i version 16](./whats-new-in-v16) för en översikt över ändringarna i den senaste versionen.
 
 ## Tidigare versioner
 
 ### v15 (2025-08-23)
 
-De två huvudmålen för V15 var att förenkla vårt gränssnitt, baserat på feedback från användare och recensioner, och att göra våra användarkonton enklare att använda.
+Version 15 hade två huvudmål. Det ena var att förenkla gränssnittet utifrån användarnas synpunkter och recensioner. Det andra var att göra det enklare att använda konton.
 
-En snabb översikt över ändringarna i denna version är:
+Några nyheter i versionen:
 
 - En **användarväxlare** med stöd för **flera inloggade användare**
 - En **lägesväxlare** för att växla mellan de två huvudområdena: **Spelare** och **Inställningar**
-- **Pin-kod** inloggningar
-- Dynamisk **TV-säsongsmetadata**
-- En fil **media info**-knapp
-- Även omskrivningar av vår aviserings- och realtidskod, förbättrad minneshantering och många andra förändringar för att förbättra användbarheten och minska antalet åtgärder som behövs för att göra vad du vill.
+- Inloggning med **PIN-kod**
+- Dynamiska **metadata för tv-säsonger**
+- En knapp som visar **medieinformation** för en fil
+- Vi skrev också om koden för aviseringar och realtidsuppdateringar, förbättrade minneshanteringen och gjorde det enklare att utföra många uppgifter med färre steg.
 
-#### Användarbyte
+#### Växla användare
 
-Du kan nu vara inloggad med flera användare i en webbläsare samtidigt och växla mellan dem.
+Nu kan flera konton vara inloggade samtidigt i samma webbläsare, och du kan växla mellan dem.
 
-Du kan också aktivera en inställning för att visa tillgängliga användare på inloggningsskärmen. Den här inställningen är opt-in av säkerhetsskäl, eftersom du kanske inte vill att alla ska se alla användarkonton. Det finns också en mellaninställning där användarkonton sparas i webbläsaren efter att webbläsaren loggat in, per konto.
+Du kan också aktivera en inställning för att visa tillgängliga användare på inloggningsskärmen. Av säkerhetsskäl måste du själv aktivera inställningen. Du kanske inte vill att alla ska kunna se vilka konton som finns. Det finns också ett mellanalternativ där webbläsaren bara sparar de konton som någon tidigare har loggat in på i just den webbläsaren.
 
 ![Exempel på användarbyte](@site/docs/img/whats-new-in-v15-user-switcher.png)
 
@@ -39,29 +39,29 @@ Du kan också aktivera en inställning för att visa tillgängliga användare p�
 
 Webbgränssnittet har delats upp i två områden: Spelare och Inställningar.
 
-Detta bör göra webbgränssnittet mer intuitivt och enklare att navigera genom att minska antalet klick som behövs.
+Det gör det lättare att hitta rätt och minskar antalet klick.
 
-![Exempel på lägesomkopplaren](@site/docs/img/whats-new-in-v15-mode-switcher.png)
+![Exempel på lägesväxlaren](@site/docs/img/whats-new-in-v15-mode-switcher.png)
 
-#### Pin-kod inloggningar
+#### Inloggning med PIN-kod
 
-Du kan nu aktivera pinkodsinloggningar i serverinställningarna.
+Nu kan du aktivera inloggning med PIN-kod i serverinställningarna.
 
-![Exempel på pinkodvyn](@site/docs/img/whats-new-in-v15-pin-code.png)
+![Exempel på inloggning med PIN-kod](@site/docs/img/whats-new-in-v15-pin-code.png)
 
-#### Dynamisk säsongsmetadata
+#### Dynamiska metadata för säsonger
 
-Säsonger av tv-program har ibland sina egna uppgifter som titlar och omslagsbilder, så nu visar vi det på säsongssidorna.
+En säsong av en tv-serie kan ha en egen titel och omslagsbild. De visas nu på säsongens sida.
 
 ![Exempel på säsongsvy](@site/docs/img/whats-new-in-v15-season-metadata.png)
 
 ### v14 (2022-12-13)
 
-De största förändringarna här innebar möjligheten att kontrollera åtkomsten till ditt innehåll. Detta inkluderar förbättringar av användarkonton som avatarer och uppspelningsstatus per användare, samt möjligheten att visa olika innehåll till olika enheter och mediespelare/renderare.
+De största ändringarna gällde hur du kan styra åtkomsten till ditt innehåll. Användarkonton fick bland annat profilbilder och egen uppspelningsstatus. Du kan också visa olika innehåll för olika enheter och mediespelare.
 
-![Exempel på att blockera en renderare](@site/docs/img/whats-new-in-v14-block-renderer.png)
+![Exempel på hur en uppspelningsenhet blockeras](@site/docs/img/whats-new-in-v14-block-renderer.png)
 
-Vi har också lagt till möjligheten att lägga till en TMDB API-nyckel för att manuellt lägga till och redigera metadata för TV-serier och videor, och för att markera TV-serier och filmer som helt uppspelade.
+Det blev också möjligt att ange en API-nyckel för TMDB för att manuellt lägga till och redigera metadata för tv-serier och videor samt markera tv-serier och filmer som färdigspelade.
 
 ![Exempel på redigering av metadata](@site/docs/img/whats-new-in-v14-tmdb-edit-metadata.png)
 
@@ -69,130 +69,130 @@ Vi har också lagt till möjligheten att lägga till en TMDB API-nyckel för att
 
 ### v13 (2022-12-13)
 
-Den här utgåvan handlade om 3D och virtuell verklighet, ledd av bidragsgivaren threedguru.
+Den här utgåvan fokuserade på 3D och virtuell verklighet. Bidragsgivaren threedguru ledde arbetet.
 
 ![Delat innehåll](@site/docs/img/history-v13.png)
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=15489)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=15489)
 
 ### v12 (2022-11-29)
 
-Detta var en fullständig omskrivning av vårt GUI med hjälp av moderna verktyg i webbläsaren, med stor ansträngning av SurfaceS och js-kyle.
+SurfaceS och js-kyle lade ner ett stort arbete på att skriva om hela vårt grafiska gränssnitt med moderna webbverktyg.
 
-Detta introducerade också begreppet autentisering, användare och grupper.
+Med den här versionen kom också autentisering, användare och grupper.
 
 ![Autentisering](@site/docs/img/history-v12-1.png)
 
-En annan förändring är att området Delat innehåll har förenats, där det innan var uppdelat mellan lokalt innehåll och webbinnehåll, nu finns de i samma lista.
+Lokalt innehåll och webbinnehåll, som tidigare låg på olika ställen, visas nu i en gemensam lista under Delat innehåll.
 
 ![Delat innehåll](@site/docs/img/history-v12-2.png)
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=15459)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=15459)
 
 ### v11 (2022-05-27)
 
-Vi förbättrade webbgränssnittet på många sätt, inklusive mer omfattande data som logotyper och bakgrunder till TV-serier, filmer och avsnitt, förbättrad enhetsdetektering, förbättrad nätverkstillståndsdetektering/återställning, videouppspelning och sökning, förbättrad API-metadatamatchning, HLS-omkodning för alla enheter och mer!
+Vi lade bland annat till logotyper och bakgrundsbilder för tv-serier, filmer och avsnitt. Vi förbättrade identifieringen av enheter, upptäckten av nätverksproblem och återställningen efter dem, uppspelning och spolning av video samt matchningen av metadata från API:et. Alla enheter fick också stöd för HLS-omkodning.
 
-![Webbgränssnittsöversikt](@site/docs/img/history-v11.gif)
+![Översikt över webbgränssnittet](@site/docs/img/history-v11.gif)
 
-Det här var vår första version med vår nya superstar-utvecklare, SurfaceS, som lade mycket på den här utgåvan.
+Detta var den första versionen med vår nya utvecklare SurfaceS, som gjorde en stor insats för utgåvan.
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=15141)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=15141)
 
 ### v10 (2021-01-12)
 
-Här fokuserade vi på att göra vår rika metadata mer användbar.
+I den här versionen gjorde vi det lättare att dra nytta av all metadata.
 
-Vi har lagt till nya mappar i mediebiblioteket, inklusive "Filter efter information", som låter dig bläddra bland videorna efter skådespelare, genre, land, regissör, ​​IMDb-betyg och släppdatum.
+Vi lade till nya mappar i Mediebiblioteket. Under ”Filtrera efter information” kan du bläddra bland videor efter skådespelare, genre, land, regissör, IMDb-betyg och utgivningsdatum.
 
-Webbgränssnittet fick mycket mer funktionalitet genom att låta dig klicka på ett objekt som en skådespelare eller genre av en video för att se andra matchningar för den personen eller genren (eller annan metadata). Vi har lagt till några snabblänkar till framsidan av webbgränssnittet, som Nyligen tillagda, Pågår, Mest spelade, etc.
+I webbgränssnittet kan du klicka på exempelvis en skådespelare eller genre för att hitta fler videor med samma skådespelare, genre eller andra metadata. Startsidan i webbgränssnittet fick snabblänkar som ”Nyligen tillagda”, ”Pågår” och ”Mest spelade”.
 
-Miniatyrer för TV-serier har nu ikonen för fullt uppspelad om alla avsnitt har spelats upp:
+Miniatyrbilden för en tv-serie visar nu ikonen för färdigspelat när alla avsnitt har spelats klart:
 
-![Fullspelad TV-serie](@site/docs/img/history-v10.png)
+![En färdigspelad tv-serie](@site/docs/img/history-v10.png)
 
-Vi välkomnade även ik666 till utvecklingsteamet, som har lagt till ett nytt API för integrationer och avsevärt förbättrat UPnP-stödet.
+ik666 gick också med i utvecklingsteamet, skapade ett nytt API för integrationer och förbättrade stödet för UPnP avsevärt.
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=14535)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=14535)
 
 ### v9 (2019-09-06)
 
-Inget behov av att installera Java längre!
+Du behöver inte längre installera Java!
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=13765)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=13765)
 
 ### v8 (2019-03-29)
 
-Den här versionen fokuserade på att göra det enklare att njuta av strömmande webbinnehåll som vodcasts, podcasts, internetradio, YouTube-kanaler och annat strömmande webbinnehåll genom att lägga till fliken Delat innehåll.
+Med den nya fliken Delat innehåll blev det enklare att strömma bland annat videopoddar, poddar, internetradio och YouTube-kanaler.
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=13523)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=13523)
 
 ### v7 (2018-03-27)
 
-Detta var versionen för att fokusera på våra dynamiska mediabläddringsfunktioner med mappen Media Library.
+Den här versionen handlade om nya sätt att bläddra bland medier i mappen Mediebibliotek.
 
-Vi lade till upptäckt av filmer och TV-serier och lade även till mappvisning så att filer automatiskt kunde upptäckas i delade mappar
+Vi lade till identifiering av filmer och tv-serier samt mappbevakning så att nya filer i delade mappar kunde upptäckas automatiskt.
 
-Vi hade också turen att ha mik_s, vår forummoderator, med oss ​​vid denna tidpunkt, som gör ett fantastiskt jobb på denna plats!
+Vid samma tid fick vi också sällskap av mik_s, som gör en fantastisk insats som moderator i vårt forum!
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=12407)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=12407)
 
 ### v6 (2016-01-30)
 
-Här lade vi till "Fullt spelad action" med överläggsikoner och filhantering, vilket var mycket efterlängtat.
+Vi införde den efterlängtade möjligheten att välja vad som ska hända när en fil spelats klart, bland annat att märka den med en ikon eller hantera själva filen.
 
 Vi välkomnade också Nadahar till teamet, som förbättrade stabilitet, loggning och språkstöd.
 
-Tack vare hans Crowdin-integrering har vi haft 523 bidragsgivare till våra 40 språk!
+Tack vare hans integration med Crowdin har 523 personer bidragit till översättningar på 40 språk!
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=6037)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=6037)
 
 ### v5 (2015-01-25)
 
-I den här utgåvan lade vi till stöd för UPnP-anslutningar och uppspelning, vilket innebar att communityn kunde ansluta till många fler enheter! Till stor del tack vare skeptikerna för det.
+I den här utgåvan lade vi till UPnP-stöd för anslutning och uppspelning. Det gjorde att användarna kunde ansluta till många fler enheter! Det har vi framför allt skeptical att tacka för.
 
-Vi lade också till vårt första pass på IMDb-metadata, men vi hade ännu inte vårt eget API. Vi har OpenSubtitles att tacka för detta, och ber om ursäkt för all förfrågningar som skräppost under dessa dagar!
+Vi införde också ett första stöd för metadata från IMDb, men hade ännu inget eget API. Det var möjligt tack vare OpenSubtitles. Ursäkta att vi skickade så många förfrågningar på den tiden!
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=2901)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=2901)
 
 ### v4 (2014-07-25)
 
-Det första webbgränssnittet lades till, äntligen gav vi UMS-gemenskapen möjligheten att komma åt innehåll via sina webbläsare!
+UMS fick sitt första webbgränssnitt. Äntligen kunde användarna komma åt sitt innehåll i webbläsaren!
 
-Vi har också lagt till stöd för casting och möjligheten att omkoda till AAC.
+Vi lade också till stöd för att casta och för omkodning till AAC.
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=2032)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=2032)
 
 ### v3 (2013-11-01)
 
-V3 var en enorm utgåva, och det var då vi verkligen började dra ifrån PS3MS med massor av våra egna funktioner.
+Med alla nya funktioner i version 3 började UMS verkligen skilja sig från PS3MS.
 
-Vi har lagt till mapparna Nya medier och Nyligen spelade, återuppta uppspelningen, försköna filnamn och en startkonfigurationsguide.
+Vi lade till mappar för nya och nyligen spelade medier, möjlighet att återuppta uppspelningen, mer lättlästa filnamn och en inställningsguide vid första starten.
 
-Vi välkomnade också valib till teamet, som fortfarande bidrar idag!
+valib gick också med i teamet och bidrar än i dag!
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=1295)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=1295)
 
 ### v2 (2012-10-31)
 
-Med v2 kom tillägget av fliken Plugin Management som kopplade till vår centraliserade plugin-databas, och vi var återigen de första att introducera en funktion; Live undertexter, där du kan strömma undertexter i farten från din renderare.
+I version 2 lade vi till en flik för att hantera tillägg via vår gemensamma tilläggsdatabas. Vi var också först med funktionen Undertexter online, som låter dig välja och strömma undertexter direkt på uppspelningsenheten.
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=325)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=325)
 
 ### v1 (2012-05-31)
 
-Dessa tidiga versioner fokuserade på den "universella" aspekten av det nya programmet, genom att lägga till stöd för dussintals nya enheter.
+De tidiga versionerna gjorde skäl för namnet Universal Media Server genom att införa stöd för dussintals nya enheter.
 
-Vi var också den första mediaservern som stödde smooth motion, en bildruteinterpolationsfunktion som nu kommer med varje TV, men då var det bara i nya, avancerade TV-apparater.
+Vi var också den första medieservern med stöd för mjukare rörelser genom bildinterpolering. I dag finns funktionen i alla tv-apparater, men då fanns den bara i nya, påkostade modeller.
 
-Vår andra utvecklare, SharkHunter, kom också med oss ​​inom de första dagarna.
+Vår andra utvecklare, SharkHunter, gick också med redan under de första dagarna.
 
-[Se mer information i releasemeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=3)
+[Läs mer i versionsmeddelandet](https://www.universalmediaserver.com/forum/viewtopic.php?t=3)
 
 ### PS3 Media Server (2008)
 
-Projektet som startade allt! Vi är en del av det projektet som startades 2008 av shagrath, som strax fick sällskap av SubJunk, grundaren av Universal Media Server.
+Projektet som startade allt! UMS är en förgrening av PS3 Media Server, som shagrath startade 2008. Strax därefter anslöt SubJunk, som senare grundade Universal Media Server.
 
-PS3 var en fantastisk maskin för att spela media, men den stödde inte många videoformat, så PS3 Media Server använde många knep för att få den att spela vilken video du kunde kasta på den. Vi har tillämpat samma strategi för alla enheter och spelare.
+PS3 lämpade sig väl för medieuppspelning men hade stöd för få videoformat. PS3 Media Server använde därför många knep för att konsolen skulle kunna spela upp i stort sett vilken video som helst. Vi har tillämpat samma strategi för alla enheter och spelare.
 
 ![PS3 Media Server](@site/docs/img/history-pms.png)
