@@ -1,80 +1,64 @@
-# Söka
+# Sökning
 
-När en kontrollpunkt erbjuder en sökruta, filtrerar den inte listan den redan har. Den skickar
-sök till UMS som ett UPnP-kriterium såsom `dc:title innehåller "beatles"`, och UMS svarar med
-matchande föremål. Hur det kriteriet omvandlas till en fråga är vad inställningarna på den här sidan styr.
+När du söker från en kontrollpunkt filtrerar den inte bara den lista som redan visas. Den skickar ett sökvillkor till UMS via UPnP, till exempel `dc:title contains "beatles"`. UMS svarar med de objekt som matchar. Inställningarna på den här sidan styr hur UMS omvandlar villkoret till en sökfråga.
 
 ## De två sökmotorerna
 
 UMS kan svara på en sökning på två sätt:
 
-- **Fulltextindex (standard).** UMS håller ett Lucene-index bredvid databasen och söker efter det.
-  Det är snabbt även på stora bibliotek och det är det som gör partiella ord och stavfeltolerans möjlig.
-- **Vanlig databassökning.** En rak SQL-fråga. Långsammare på stora bibliotek och det matchar bara
-  vad som bokstavligen finns där, men det har inget index som går inaktuellt.
+- **Fulltextindex (standard).** UMS använder ett separat Lucene-index för att söka i biblioteket.
+  Det ger snabba sökningar även i stora bibliotek och gör det möjligt att hitta delar av ord och ord som har stavats fel.
+- **Vanlig databassökning.** Sökningen görs direkt i databasen med en SQL-fråga. Det går långsammare i stora bibliotek och kräver att texten matchar exakt. I gengäld finns inget separat index som kan bli inaktuellt.
 
-Fulltextindexet täcker filnamnet för varje mediefil, och för ljud även låttiteln,
-album, artist, albumartist, kompositör, dirigent och genre.
+Fulltextindexet omfattar filnamnet för alla mediefiler. För ljud indexeras även låttitel, album, artist, albumartist, kompositör, dirigent och genre.
 
-UMS växlar till databassökning på egen hand när en kontrollpunkt skickar ett kriterium till indexet
-kan inte svara, så det är sällan nödvändigt att stänga av indexet.
+UMS växlar automatiskt till databassökning när en kontrollpunkt anger ett villkor som indexet inte kan hantera. Därför behöver du sällan stänga av indexet.
 
 ```
-# Använd fulltextindexet. FALSE faller tillbaka till en vanlig databassökning.
+# Använd fulltextindexet. Välj FALSE för att söka direkt i databasen.
 search_lucene_use_engine = TRUE
 ```
 
-## Söker efter en del av ett ord
+## Sök efter en del av ett ord
 
-De flesta sökrutor skickar ett "innehåller"-kriterium medan du fortfarande skriver. UMS vänder på varje ord
-din input till två alternativ samtidigt:
+De flesta sökrutor skickar villkoret `contains` medan du skriver. För varje ord du skriver söker UMS efter två slags träffar samtidigt:
 
-- en **prefix** matchning, så "beat" hittar redan _Beatles_ innan du avslutar ordet
-- en **fuzzy** match, så `beatlse` hittar fortfarande _Beatles_ trots stavfelet
+- träffar på ordets **början**. Om du skriver `beat` hittar du _Beatles_ redan innan du har skrivit färdigt ordet
+- **ungefärliga** träffar. Även `beatlse` hittar _Beatles_, trots stavfelet
 
 ```
 # Tolerera stavfel utöver matchande prefix.
 search_lucene_contains_fuzzy = TRUE
 ```
 
-Båda inställningarna matchar prefix. De skiljer sig åt i vad de annars matchar:
+Oavsett inställning söker UMS efter ord som börjar med söktexten. Skillnaden gäller övriga träffar:
 
-|                                    | "TRUE" (standard) | "FALSKT". |
-| ---------------------------------- | ----------------- | --------- |
-| "beat" hittar _Beatles_            | ja                | ja        |
-| `beatlse` hittar _Beatles_         | ja                | inga      |
-| orelaterade resultat på kort input | möjlig            | inga      |
+|                                       | `TRUE` (standard) | "FALSKT". |
+| ------------------------------------- | ----------------- | --------- |
+| `beat` hittar _Beatles_               | ja                | ja        |
+| `beatlse` hittar _Beatles_            | ja                | nej       |
+| ovidkommande träffar vid korta sökord | kan förekomma     | nej       |
 
-Den sista raden är anledningen till att inställningen finns. Skrivfelstolerans tillåter upp till två fel, saknas eller
-extra bokstäver, och på ett kort ord som når förvånansvärt långt: att söka efter `ranz` returnerar också
-allt som heter _Jazz_, eftersom två byten tar dig från den ena till den andra. Om det ljudet
-stör dig mer än stavfelstoleransen hjälper, ställ in den på "FALSK".
+Den sista raden förklarar varför inställningen finns. Upp till två bokstäver kan vara felaktiga, saknas eller ha lagts till. För korta ord kan det ge oväntade träffar. Exempelvis hittar `ranz` allt som heter _Jazz_ eftersom det bara krävs två bokstavsbyten. Om du hellre slipper de ovidkommande träffarna än får hjälp med stavfel kan du ange `FALSE`.
 
 Två detaljer värda att veta:
 
-- Ett prefix används endast från och med **tre tecken**. En eller två bokstäver skulle matcha en stor del av
-  biblioteket utan att berätta något som stavfelstoleransen inte redan hittar.
-- Genom att sätta din inmatning inom citattecken söker du istället efter **orden bredvid varandra**, vilket
-  är användbart när de enskilda orden är vanliga men kombinationen inte är det.
+- Ett prefix används endast från och med **tre tecken**. Ett prefix på en eller två bokstäver skulle ge träff på en stor del av biblioteket utan att tillföra något utöver den ungefärliga matchningen.
+- Sätt söktexten inom citattecken för att hitta **ord som står intill varandra**. Det är användbart när orden är vanliga var för sig men ovanliga tillsammans.
 
-## Söker efter ett exakt värde
+## Sök efter ett exakt värde
 
-Vissa kriterier kräver ett exakt värde snarare än en del av ett – en kontrollpunkt som bläddrar efter genre
-skickar `upnp:genre = "Jazz"`, till exempel. Som standard tas det bokstavligt.
+Vissa villkor anger ett exakt värde. När du bläddrar efter genre kan en kontrollpunkt exempelvis skicka `upnp:genre = "Jazz"`. Som standard söker UMS då efter precis det värdet.
 
 ```
-# Tål även stavfel i exakta matchningar. Av som standard.
-search_lucene_equal_fuzzy = FALSK
+# Tillåt stavfel även vid sökning efter exakta värden. Av som standard.
+search_lucene_equal_fuzzy = FALSE
 ```
 
-Om du aktiverar detta gör att exakta jämförelser också tolererar stavfel. Det är sällan det man vill, för
-dessa kriterier kommer vanligtvis från själva kontrollpunkten snarare än från något du skrivit, och
-ett värde som är nästan rätt behandlas sedan tyst som rätt.
+Om du aktiverar inställningen tolereras stavfel även vid sökning efter exakta värden. Det är sällan önskvärt eftersom kontrollpunkten vanligtvis skapar villkoren själv. Då kan ett snarlikt värde godtas som en träff utan att du märker det.
 
-## Anteckningar
+## Att tänka på
 
-Sökning ignorerar versaler. "chapitre", "Chapitre" och "CHAPITRE" ger samma resultat.
+Sökningen gör ingen skillnad mellan stora och små bokstäver. `chapitre`, `Chapitre` och `CHAPITRE` ger samma resultat.
 
-Om en sökning inte ger det du förväntar dig, visar felsökningsloggen frågan UMS byggd från din
-input, på en rad som börjar med `lucene söksträng är`. Jämför det med vad du brukar skriva
-förklarar resultatet på plats.
+Om du får oväntade resultat kan du se vilken fråga UMS skapade av din sökning. Leta i felsökningsloggen efter en rad som börjar med `lucene search string is`. Om du jämför frågan med det du skrev brukar det bli tydligt varför du fick just de träffarna.
