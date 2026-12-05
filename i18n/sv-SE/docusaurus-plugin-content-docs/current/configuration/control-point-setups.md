@@ -1,25 +1,17 @@
-# Two-Box och Three-Box Setups
+# System med två eller tre enheter
 
-UPnP kan två sätt att ordna delarna av ett mediasystem, och UMS beter sig olika i varje.
+Ett mediesystem med UPnP kan vara uppbyggt på två sätt. UMS fungerar olika beroende på vilket du använder.
 
-I en **två-box**-installation är enheten som bläddrar i ditt bibliotek också enheten som spelar: en TV, en
-streaming box, en telefonapp som visar mapparna och sedan spelar själva spåret. Enheten frågar
-för listan och enheten som frågar efter ljudet är en och samma.
+I ett system med **två enheter** bläddrar du i biblioteket och spelar upp innehållet på samma enhet. Det kan vara en tv, en strömningsbox eller en mobilapp som först visar mapparna och sedan spelar upp spåret. Det är alltså samma enhet som begär listan och ljudet.
 
-I en **tre-box**-inställning är de separata. En _kontrollpunkt_ — en app på din telefon eller en webb
-gränssnitt — visar biblioteket och säger åt en _renderare_ att spela. Appen rör aldrig ljudet; det
-pekar bara renderaren på det. Detta är det arrangemang som är typiskt för hi-fi-streamers, där en
-en dedikerad enhet spelar och du styr den från någon annanstans.
+I ett system med **tre enheter** är de åtskilda. En _kontrollpunkt_, exempelvis en mobilapp eller ett webbgränssnitt, visar biblioteket och talar om för en _uppspelningsenhet_ vad den ska spela upp. Inget ljud passerar genom appen. Den talar bara om för uppspelningsenheten var ljudet finns. Så fungerar ofta nätverksspelare i en stereoanläggning. En särskild enhet spelar upp musiken och du styr den från en annan enhet.
 
-## Varför UMS måste veta skillnaden
+## Varför UMS behöver skilja på fallen
 
-UMS bestämmer hur ett spår ska levereras baserat på vad den mottagande enheten kan hantera: en spelare som
-kan inte avkoda FLAC får en konverterad ström, en som kan få filen orörd.
+UMS väljer hur ett spår ska skickas utifrån vad mottagaren klarar. En spelare som inte kan avkoda FLAC får en omkodad ström. En spelare med FLAC-stöd får filen i original.
 
-I ett setup med två boxar är beslutet enkelt, eftersom den som frågade efter listan är den som kommer att spela.
-I en tre-box-inställning är det inte: begäran om listan kommer från din telefon, begäran om
-ljud från streamern. Att bestämma sig utifrån telefonen skulle vara helt fel - det skulle skicka
-streamern vad som än passar en telefon.
+Med två enheter är valet enkelt eftersom det är samma enhet som begär listan och spelar upp spåret.
+Med tre enheter kommer begäran om listan från telefonen och begäran om ljudet från nätverksspelaren. Om UMS utgick från telefonen skulle nätverksspelaren få ljud i ett format som valts för telefonen.
 
 ## Hur UMS skiljer dem åt
 
@@ -28,24 +20,14 @@ streamern vad som än passar en telefon.
 authentication_enabled = TRUE
 ```
 
-Med autentisering **på** kopplar UMS uppspelningen till identiteten som surfade, så att vad en användare är
-får se är också vad den användaren får spela. Detta är rätt beteende för ett hushåll med
-flera konton och åtkomst per användare, och det förutsätter ett arrangemang med två boxar.
+Med autentisering **på** knyter UMS uppspelningen till den användare som bläddrade i biblioteket. Då kan användaren spela upp just det innehåll som kontot har rätt att se. Det passar hushåll där flera konton har olika behörigheter och förutsätter ett system med två enheter.
 
-Med autentisering **av** slutar UMS att anta att de två är likadana. Det avgör spelandet
-enhet i det ögonblick som ljudet begärs, från själva begäran — dess adress och vad den säger
-om sig själv — och fattar konverteringsbeslutet för _den_ enheten. Identiteten i bläddra
-begäran förstås då som den kontrollpunkt den faktiskt är.
+Med autentisering **av** utgår UMS inte längre från att båda förfrågningarna kommer från samma enhet. När ljudet begärs identifierar UMS uppspelningsenheten utifrån avsändarens adress och de uppgifter enheten själv skickar. UMS avgör sedan om ljudet behöver omkodas för _den_ enheten. Den enhet som begärde listan behandlas då som en kontrollpunkt.
 
-Två enheter som delar en adress, vilket händer när kontrollpunkten och renderaren körs på
-samma maskin, skiljer sig fortfarande åt, eftersom de kännetecknas av vad de rapporterar om
-sig själva snarare än bara på adressen.
+UMS kan skilja på kontrollpunkten och uppspelningsenheten även när de körs på samma dator och delar adress. De identifieras också utifrån de uppgifter de själva skickar.
 
-## Att välja
+## Välj inställning
 
-Ingen av inställningen är mer korrekt än den andra; för maximal kompatibilitet, stäng av autentisering **av**. Priset är att UMS då inte har några konton: det finns ingen åtkomstkontroll per användare, och allt det delar är synligt för allt på nätverket som kan
-nå den. Om det är ett problem, begränsa vilka enheter som överhuvudtaget kan nå UMS - se
-[Säkerhet och integritet](/configuration/security-and-privacy).
+Vilket alternativ som passar beror på hur systemet används. För bredast möjliga kompatibilitet kan du stänga **av** autentiseringen. Då använder UMS inga konton. Du kan inte styra åtkomsten per användare, och allt som delas blir synligt för alla enheter på nätverket som kan nå UMS. Om du behöver begränsa åtkomsten kan du ange vilka enheter som får nå UMS. Se [Säkerhet och integritet](/configuration/security-and-privacy).
 
-Lämna den **på** om dina spelare surfar och spelar för sig själva, eller om du behöver per-användare
-separation. Detta är standard.
+Låt autentiseringen vara **på** om spelarna själva bläddrar i biblioteket och spelar upp innehållet, eller om användarna behöver olika behörigheter. Detta är standard.
