@@ -1,101 +1,79 @@
 # Utveckling
 
-Det här dokumentet förklarar hur du gör och kör dina egna ändringar.
+Här får du lära dig att göra egna ändringar i koden och provköra dem.
 
-## Gafflar koden till din maskin
+## Skapa en egen fork och hämta koden till datorn
 
-GitHub gör det väldigt enkelt för utvecklare att dela sin egen version av de officiella UMS-källorna för att lägga till sina egna tweaks eller funktioner. GitHub underlättar att skicka in dessa funktioner som "Pull Requests" till det officiella UMS-utvecklingsteamet.
+På GitHub kan du skapa en egen kopia av UMS-projektet, en så kallad fork, där du kan göra ändringar och lägga till funktioner. Du kan sedan skicka in ändringarna till UMS-utvecklarna med en pull request på GitHub.
 
-- [Konfigurera din maskin för GitHub-utveckling](https://support.github.com/)
+- [Förbered din dator för utveckling med GitHub](https://support.github.com/)
 
-- Gå till [GitHub UMS-repo](https://github.com/universalmediaserver/universalmediaserver) och tryck på "Fork"-knappen uppe till höger.
+- Öppna [UMS-projektet på GitHub](https://github.com/universalmediaserver/universalmediaserver) och klicka på `Fork` uppe till höger.
 
-- Klona det nya GitHub-repoet till din lokala maskin. Klonens URL kan ses
-  på huvudsidan i ditt arkiv. Det borde vara något sånt här
-  (ersätt DITT NAMN med ditt faktiska GitHub-namn):
+- Klona ditt nya GitHub-arkiv till datorn. Adressen för kloning finns på arkivets startsida. Kommandot ser ut ungefär så här (ersätt YOURNAME med ditt användarnamn på GitHub):
 
-      git clone git@github.com:DITT NAMN/universalmediaserver.git DITT NAMN
+        git clone git@github.com:YOURNAME/universalmediaserver.git YOURNAME
 
 Du har nu det nya arkivet på din lokala dator.
 
-## Utveckling med IDE
+## Utveckling i en utvecklingsmiljö
 
-### [VS-kod](https://code.visualstudio.com/)
+### [VS Code](https://code.visualstudio.com/)
 
-Detta är vår rekommenderade redigerare eftersom den är bra på att hantera både Java och TypeScript, våra två huvudspråk.
+Vi rekommenderar den här redigeraren eftersom den har bra stöd för både Java och TypeScript, de två språk vi använder mest.
 
 #### Java-server
 
-När du har öppnat koden kommer du förmodligen att se några rekommendationer för tillägg att installera, som `Extension Pack for Java`. Installera det/dem.
-När det är installerat och konfigurerat kan du köra Java-servern genom att klicka upp på "Kör -> Starta felsökning", och ladda om den med "Kör -> Starta om felsökning". Dessa kommandon bör slutföras inom 1 sekund, för ett snabbt utvecklingsarbetsflöde.
+När du öppnar koden får du troligen förslag på tillägg, till exempel `Extension Pack for Java`. Installera de föreslagna tilläggen.
+När tilläggen är installerade och konfigurerade kan du starta Java-servern genom att välja `Run -> Start Debugging` i menyn högst upp. Välj `Run -> Restart Debugging` för att starta om den. Kommandona bör gå på mindre än en sekund så att du snabbt kan prova dina ändringar.
 
 #### Webbläsargränssnitt
 
-Om du vill göra ändringar i våra webbläsargränssnitt behöver du även köra React-servern som tar hand om att kompilera och servera TypeScript-koden.
+Om du vill ändra webbgränssnitten behöver du också köra React-servern, som kompilerar TypeScript-koden och gör den tillgänglig i webbläsaren.
 
-I VS Code kan du gå in i `Kommandopaletten` och filtrera på `Debug: Select and Start Debugging` och välj `Starta webbgränssnitt`. Den kommer automatiskt att ladda om alla ändringar du gör i React-filerna.
+Öppna kommandopaletten (`Command Palette`) i VS Code, sök efter `Debug: Select and Start Debugging` och välj `Launch web interface`. När du ändrar React-filerna läses de automatiskt in på nytt.
 
-För ett manuellt arbetsflöde kan du gå in i mappen `react-client` och köra `yarn` för att ladda ner nödvändiga beroenden. Sedan är det bara att köra `yarn dev` som ska öppna webbspelaren i webbläsaren och automatiskt kompilera eventuella kodändringar du gör.
+Om du vill göra detta manuellt kan du gå till mappen `react-client` och köra `yarn` för att hämta de beroenden som behövs. Kör sedan `yarn dev`. Då öppnas webbspelaren i webbläsaren och dina kodändringar kompileras automatiskt.
 
-För webbinställningsgränssnittet kan du öppna `react-client/package.json` och ändra proxyporten från `9002` till `9001`. Nu ska `yarn dev` tjäna webbinställningarna istället för webbspelaren.
+Om du vill arbeta med inställningarna i webbgränssnittet kan du öppna `react-client/package.json` och ändra proxyporten från `9002` till `9001`. Nu bör `yarn dev` visa webbinställningarna i stället för webbspelaren.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
-- Installera plugin-programmet m2e Eclipse (http://eclipse.org/m2e/)
+- Installera tillägget m2e för Eclipse (http://eclipse.org/m2e/)
 
-- Installera plugin-programmet EGit Eclipse (http://eclipse.org/egit/)
+- Installera tillägget EGit för Eclipse (http://eclipse.org/egit/)
 
-- I Eclipse väljer du menyn "Fönster > Visa vy > Git Repositories". Sedan
-  välj "Fönster > Navigation > Visa vymeny", välj "Lägg till ett arkiv".
-  Bläddra efter katalogen där du klonade ditt arkiv och tryck på
-  "Sök"-knappen. Välj ditt gaffelförråd och tryck på "OK".
-  Förvaret bör visas i Git Repositories-vyn.
+- Välj ”Window > Show View > Git Repositories” i Eclipse. Välj sedan ”Window > Navigation > Show View Menu” och därefter ”Add a Repository”.
+  Bläddra till katalogen där du klonade arkivet och klicka på ”Search”. Välj din fork och klicka på ”OK”.
+  Arkivet bör nu visas i vyn Git Repositories.
 
-- Tryck på höger musknapp på förvaret och välj "Importera Maven
-  Projekt" från menyn. Välj projektet "/pom.xml" och tryck på "Slutför".
+- Högerklicka på arkivet och välj ”Import Maven Projects” i menyn. Välj projektet ”/pom.xml” och klicka på ”Finish”.
 
-  Obs: om ett projekt med samma namn redan finns, klicka på "Avancerat" och
-  ställ in "Namnmall" till `[artifactId]-DITT NAMN` (ersätt DITT NAMN med
-  ditt GitHub-namn). Tryck sedan på "Slutför".
+  Om det redan finns ett projekt med samma namn klickar du på ”Advanced” och anger `[artifactId]-YOURNAME` under ”Name template”. Ersätt YOURNAME med ditt användarnamn på GitHub. Klicka sedan på ”Finish”.
 
-Du ser nu källorna i Eclipse, men projektet saknar fortfarande "Git"
-naturen. Det är med andra ord inte bundet till det lokala förvaret ännu. Detta betyder
-du kan inte utföra några Git-åtgärder från Eclipse ännu. Lägg till den saknade anslutningen
-genom att dela projektet:
+Nu ser du källkoden i Eclipse, men projektet saknar ännu stöd för Git. Projektet är alltså ännu inte kopplat till det lokala Git-arkivet. Därför kan du ännu inte använda Git-kommandon från Eclipse. Anslut projektet till arkivet genom att dela det:
 
-- Tryck på höger musknapp på det nyskapade projektet och välj
-  menyn "Team > Dela projekt...". Välj "Git" och tryck på "Nästa >".
-  Markera kryssrutan "Använd eller skapa arkiv i projektets överordnade mapp"
-  och se till att projektet är valt. Tryck sedan på "Slutför".
+- Högerklicka på det nya projektet och välj ”Team > Share Project...”. Välj ”Git” och klicka på ”Next >”.
+  Markera rutan ”Use or create repository in parent folder of project” och kontrollera att projektet är markerat. Klicka sedan på ”Finish”.
 
-Verifiera att ditt projekt nu är under Git-kontroll. Tryck på höger mus
-knappen på projektet och under "Team" ser du nu alla alternativ att arbeta med
-Git.
+Kontrollera att projektet nu versionshanteras med Git. Högerklicka på projektet. Under ”Team” hittar du nu alla Git-kommandon.
 
 Du kan bygga UMS från Eclipse:
 
-- Skapa en ny körkonfiguration under "Kör > Kör konfigurationer...", höger
-  musknapp på "Maven Build", välj "New", Namn: `Build UMS`, Mål:
-  `paket`. Välj fliken "JRE" och lägg till följande VM-argument
-  `-Xmx1500m -XX:MaxPermSize=256m`. Tryck slutligen på knappen "Ansök".
+- Gå till ”Run > Run Configurations...”, högerklicka på ”Maven Build” och välj ”New”. Ange `Build UMS` som namn och `package` under ”Goals”. Öppna fliken ”JRE” och lägg till följande VM-argument: `-Xmx1500m -XX:MaxPermSize=256m`. Klicka till sist på ”Apply”.
 
-Du kommer att vilja köra UMS från Eclipse medan du utvecklar. Så här gör du:
+Under utvecklingen kan du även köra UMS direkt från Eclipse. Så här gör du:
 
-- Skapa en ny körkonfiguration under "Kör > Kör konfigurationer...", höger
-  musknapp på "Maven Build", välj "Ny", Namn: `Kör UMS`, Base
-  katalog: `${project_loc}`, Mål: "test", Profiler: `run-from-eclipse`.
-  Välj fliken "JRE" och lägg till VM-argument `-Xmx1500m -XX:MaxPermSize=256m`.
-  Tryck slutligen på knappen "Ansök".
+- Gå till ”Run > Run Configurations...”, högerklicka på ”Maven Build” och välj ”New”. Ange `Run UMS` som namn, `${project_loc}` under ”Base directory”, ”test” under ”Goals” och `run-from-eclipse` under ”Profiles”.
+  Öppna fliken ”JRE” och lägg till VM-argumenten `-Xmx1500m -XX:MaxPermSize=256m`.
+  Klicka till sist på ”Apply”.
 
-Du är nu redo att börja utvecklas!
+Nu kan du börja utveckla!
 
-När du är nöjd med dina ändringar kan du överlåta dem till din lokala
-repository från Eclipse med höger musknapp, "Team > Commit...".
+När du är nöjd med ändringarna kan du spara dem i ditt lokala Git-arkiv genom att högerklicka i Eclipse och välja ”Team > Commit...”.
 
-När du är nöjd med dina åtaganden och vill publicera dem till din
-repository på GitHub kan du trycka på höger musknapp på projektet och
-välj "Team > Push to Upstream".
+När du vill publicera dina lokala ändringar i arkivet på GitHub högerklickar du på projektet och väljer ”Team > Push to Upstream”.
 
-## Bidrar med din förändring till oss
+## Skicka in dina ändringar till projektet
 
-Om du vill bidra till UMS-projektet kan du skicka en "Pull Request" till utvecklingsteamet. Se [Creating a Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) för mer information.
+Du kan bidra till UMS genom att skicka en pull request till utvecklingsteamet. Läs mer om [hur du skapar en pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).
