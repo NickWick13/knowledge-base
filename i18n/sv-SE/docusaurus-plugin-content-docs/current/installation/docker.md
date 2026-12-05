@@ -1,18 +1,18 @@
 # Docker
 
-Vissa av dessa steg kanske inte gäller din installation.  Förstå vad de gör och ignorera eller anpassa efter behov.
+Vissa av dessa steg kanske inte gäller din installation.  Läs igenom vad varje steg gör och hoppa över eller anpassa det vid behov.
 
-## Förberedelse
+## Förberedelser
 
-För operativsystemsupport och servicepaket.
+För stöd för operativsystemet och nödvändiga tjänstepaket.
 
 ### Debian Linux
 
-Installera Docker (motor): https://docs.docker.com/engine/install/debian/
+Installera Docker Engine: https://docs.docker.com/engine/install/debian/
 
 ### Fedora Linux
 
-Installera Docker (motor): https://docs.docker.com/engine/install/fedora/
+Installera Docker Engine: https://docs.docker.com/engine/install/fedora/
 
 #### Extra instruktioner
 
@@ -20,7 +20,7 @@ Installera Docker (motor): https://docs.docker.com/engine/install/fedora/
 sudo usermod -a -G docker <username>;
 ```
 
-Logga in igen eller starta om maskinen.
+Logga ut och in igen eller starta om datorn.
 
 ```
 sudo su -;
@@ -30,43 +30,43 @@ chgrp docker /srv/UMS;
 chmod -R g+w /srv/UMS;
 ```
 
-Montera lagring till värd och länka till den katalogen, förmodligen skrivskyddad. `mount <Videos-Share> '/srv/UMS/Videos'`
+Montera lagringsutrymmet på värdsystemet och länka in det i katalogen, helst med enbart läsåtkomst. `mount <Videos-Share> '/srv/UMS/Videos'`
 
-Testexempel: Enkel symbolisk länkning till en annan sökväg på värdsystemet kanske inte fungerar, eftersom det inte kommer att finnas åtkomst till den utanför den monterade volymsökvägen för docker-behållaren.  Försök att kopiera filer på den här platsen istället.
+Testexempel: En symbolisk länk till en annan sökväg på värdsystemet kanske inte fungerar. Docker-containern kommer inte åt sökvägar utanför den monterade volymen.  Prova att kopiera filerna till katalogen i stället.
 
-## Behållarinställningar
+## Konfigurera containern
 
 Montera följande volymer:
-- Mediamapp `/root/media`
-- Profilmapp som innehåller UMS.conf `/root/.config/UMS`
+- Mapp för mediefiler: `/root/media`
+- Profilmapp med UMS.conf: `/root/.config/UMS`
 
-Exponera/vidarebefordra dessa portar från värden: 1044, 5001, 9001.
+Gör följande portar tillgängliga från värdsystemet: 1044, 5001 och 9001.
 
-Följande skript åstadkommer det (med hjälp av fiskskalet):
+Följande skript gör detta i kommandoskalet fish:
 ```
 sudo su -;
-ställ in rootDir "$HOME/.config/UMS";
+set rootDir "$HOME/.config/UMS";
 mkdir -p "$rootDir/data";
-.
+
 docker pull universalmediaserver/ums;
-.
-docker skapa --namn UMS \
+
+docker create --name UMS \
   -p 1044:1044 -p 5001:5001 -p 9001:9001 \
   -v /srv/UMS:/root/media \
   -v "$HOME/.config/UMS":/root/.config/UMS \
   universalmediaserver/ums \
 ;
-.
-hamnarbetare starta UMS;
+
+docker start UMS;
 ```
 
-## Undersöka problem/frågor
+## Felsökning
 
 ### Allmänt
 
 ```
-hamnare ps -a;
-#docker bifoga [--no-stdin] UMS; # Stoppar fortfarande oavsiktligt behållaren när inspektionen är klar..
+docker ps -a;
+#docker attach [--no-stdin] UMS; # Containern stannar fortfarande oavsiktligt när du är klar med inspektionen.
 hamnare container loggar [-f] UMS;
 docker exec -it UMS /bin/sh;
 docker diff UMS;
@@ -78,15 +78,15 @@ För detaljerade loggar i terminalen: `echo -e '\nlog_level=ALL' >> UMS.conf`
 docker cp <containerName>:/var/log/UMS/root/debug.log ./;
 ```
 
-### Montera problem
+### Problem med montering
 
-När jag använde Fedora CoreOS fick jag tillgång/behörighet nekad problem när jag försökte använda bindmontering.
+När jag använde bindmonteringar i Fedora CoreOS nekades jag åtkomst.
 
-Det kan rekommenderas att använda Docker-hanterade, namngivna volymer istället, men för att undvika den komplexiteten, fann jag att den extra `:Z` som suffix till bindmonteringens deskriptoralternativvärde tillät containerskrivåtkomst till värdfiler. `:z` kan också användas istället, men säkerhetsråd kan föreslå att resurserna ska hållas mer isolerade mellan applikations-/tjänstmiljöer snarare än att delas.
+Ett alternativ är att låta Docker hantera namngivna volymer. Jag ville undvika det extra arbetet och fick i stället containern att kunna skriva till filerna på värdsystemet genom att lägga till suffixet `:Z` i bindmonteringens volymangivelse. Du kan även använda `:z` för att dela resurser mellan miljöer. Av säkerhetsskäl kan det dock vara bättre att hålla resurserna för olika program och tjänster åtskilda.
 
-Matchande felmeddelanden kan ses med journalctl, så det är ett SELinux-problem. Lösningen för det skulle vara att köra `chcon -Rt svirt_sandbox_file_t` host_dir, men det verkar också avskräckt.
+Felmeddelandena i journalctl visar att problemet har med SELinux att göra. En annan lösning är att köra `chcon -Rt svirt_sandbox_file_t` host_dir, men den metoden brukar också avrådas från.
 
-Konstigt nog är detta inte ett problem på Fedora Workstation, men jag antar att installationen manuellt lade till ett paket för att hantera detta. Verkar vara container-selinux.
+Jag har inte stött på problemet i Fedora Workstation. Det kan bero på att den manuella installationen lade till ett paket som hanterar detta. Det verkar vara paketet container-selinux.
 
 ## Referenser
 
