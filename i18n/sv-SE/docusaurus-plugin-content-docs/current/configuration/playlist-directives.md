@@ -1,92 +1,73 @@
 # Direktiv för spellistor
 
-En post i spellistan är bara en adress. Det räcker till en fil på disk, där UMS kan läsa taggarna
-och hitta omslaget bredvid, men inte för en internetradiostation: det finns ingen fil att läsa, så
-konstverk, betyg och andra detaljer har ingenstans att bo.
+En post i en spellista består i sin enklaste form av en adress. Det räcker för en fil på disken, där UMS kan läsa taggarna och hitta omslagsbilden intill filen. En internetradiostation har däremot ingen fil där UMS kan läsa omslagsbild, betyg och andra uppgifter.
 
-Direktiv fyller denna lucka. De är kommentarsrader som bär den saknade informationen tillsammans med
-posten, i själva spellistfilen.
+Sådana uppgifter kan i stället anges med direktiv. Ett direktiv är en kommentarsrad som sparar uppgifter om posten i själva spellistfilen.
 
-## Hur ett direktiv skrivs
+## Så skriver du ett direktiv
 
-Sätt direktivet **direkt ovan** posten den tillhör, på samma sätt som `#EXTINF:` fungerar:
+Placera direktivet **direkt ovanför** den post det gäller, precis som med `#EXTINF:`:
 
 ```text
 #EXTM3U
-#EXTINF:-1,Jazzradio
+#EXTINF:-1,Jazz Radio
 #EXTIMG:https://example.com/stations/jazz.png
-#EXTRATERA:4
+#EXTRATING:4
 http://stream.example.com/jazz.mp3
 
-#EXTINF:-1,Rockradio
+#EXTINF:-1,Rock Radio
 #EXTIMG:https://example.com/stations/rock.png
 http://stream.example.com/rock.mp3
 ```
 
 Reglerna är desamma för alla:
 
-- Ett direktiv gäller endast för **nästa post**. Flera direktiv kan föregå samma inträde, som
-  ovan, och varje post behöver sina egna rader.
-- Endast spellistor ".m3u" och ".m3u8". Andra spellistformat har ingen plats för dem.
-- Versaler i direktivets namn spelar ingen roll: `#EXTIMG:` och `#extimg:` fungerar båda.
-- Alla andra kommentarsrader lämnas ifred, så dina egna anteckningar i filen är säkra.
+- Ett direktiv gäller endast för **nästa post**. Flera direktiv kan stå före samma post, som i exemplet ovan. Varje post behöver egna direktivrader.
+- Direktiven fungerar bara i spellistor i formaten `.m3u` och `.m3u8`. Andra spellistformat saknar stöd för dem.
+- Du kan använda både stora och små bokstäver i direktivnamnet. Både `#EXTIMG:` och `#extimg:` fungerar.
+- Övriga kommentarsrader bevaras, så du kan ha kvar dina egna anteckningar i filen.
 
 ## Direktiven
 
-| Direktiv              | Gäller          | Ändamål                                                         |
+| Direktiv              | Gäller          | Syfte                                                           |
 | --------------------- | --------------- | --------------------------------------------------------------- |
-| `#EXTIMG:`            | nästa post      | Konstverk för en post som inte har någon fil att hämta den från |
-| `#EXTRATERA:`         | nästa post      | Stjärnbetyg för det inlägget                                    |
-| `#EXTICYORDER:`       | nästa post      | Hur man läser livetiteln på en radiostation                     |
+| `#EXTIMG:`            | nästa post      | Omslagsbild för en post som saknar en fil att hämta bilden från |
+| `#EXTRATERA:`         | nästa post      | Postens betyg i stjärnor                                        |
+| `#EXTICYORDER:`       | nästa post      | Hur uppgifter om det som spelas på radiostationen ska tolkas    |
 | `#RADIOBROWSERUUID:`  | nästa post      | Identifierar en station i RadioBrowser-katalogen                |
 | `#EXTPLAYLISTRATING:` | hela spellistan | Stjärnbetyg för själva spellistan                               |
 
-### Konstverk
+### Omslagsbilder
 
-`#EXTIMG:` tar en absolut adress till en bild, som UMS laddar ner en gång och sedan använder för det
-inträde. Se [Hur man lägger till konstverk](/guides/how-to-add-artwork) för detaljer och de godkända
-formulär.
+Efter `#EXTIMG:` anger du bildens absoluta adress. UMS hämtar bilden en gång och använder den sedan för posten. Se [Lägg till omslagsbilder](/guides/how-to-add-artwork) för mer information och exempel på vilka adresser som stöds.
 
 ### Betyg
 
-`#EXTRATING:` och `#EXTPLAYLISTRATING:` tar ett heltal från **0 till 5**. Den första betygsätter
-posten som följer efter den, klassificerar den andra spellistan som en helhet och kan stå var som helst i filen.
+`#EXTRATING:` och `#EXTPLAYLISTRATING:` tar ett heltal från **0 till 5**. Det första direktivet anger betyget för nästa post. Det andra gäller hela spellistan och kan stå var som helst i filen.
 
 ```text
 #EXTPLAYLISTRATING:5
 #EXTM3U
-#EXTINF:-1,Jazzradio
-#EXTRATERA:4
+#EXTINF:-1,Jazz Radio
+#EXTRATING:4
 http://stream.example.com/jazz.mp3
 ```
 
-Ett betyg i filen är **startvärdet**, inte ett löpande rekord: UMS tillämpar det när posten
-är inte betygsatt ännu och lämnar ett befintligt betyg ifred. Så att redigera filen ändrar ingenting för
-något du redan har betygsatt i din kontrollpunkt – betygsätt det där istället, så uppdaterar UMS
-linje för dig.
+Betyget i filen är ett **startvärde**. UMS använder det bara om posten ännu inte har betygsatts. Ett befintligt betyg behålls. Om du redan har satt ett betyg i kontrollpunkten behöver du därför ändra det där. UMS uppdaterar då raden i filen åt dig.
 
-För en fil på disk är detta en bekvämlighet, eftersom betyget lagras i databasen och kan också
-skrivas in i filens taggar. För en radiostation är det det enda hållbara hem betyget har: det
-är det som låter betyget överleva en ombyggd databas och resa med spellistan när du kopierar den.
+För en fil på disken är detta praktiskt. Betyget lagras redan i databasen och kan även skrivas till filens taggar. För en radiostation är spellistan den enda beständiga lagringsplatsen för betyget. Därför finns betyget kvar om databasen byggs om och följer med om du kopierar spellistan.
 
-### Radiostations identitet
+### Radiostationens identifierare
 
-`#RADIOBROWSERUUID:` innehåller identifieraren som en station har i RadioBrowser-katalogen. Med den, UMS
-kan slå upp ytterligare detaljer om stationen istället för att bara visa vad själva strömmen
-avslöjar. Kontrollpunkter som erbjuder en stationsväljare skriver denna rad själva när du väljer en
-station, så det finns sällan anledning att skriva det för hand.
+`#RADIOBROWSERUUID:` innehåller identifieraren som en station har i RadioBrowser-katalogen. Med hjälp av identifieraren kan UMS hämta fler uppgifter om stationen än vad som ingår i strömmen. När du väljer en station i en kontrollpunkt med stationsväljare skriver kontrollpunkten raden åt dig. Du behöver sällan ange den själv.
 
 ### Titelordning
 
 `#EXTICYORDER:` styr om en stations meddelande läses som _Artist - Titel_ eller som
-_Titel - Station_. Se [Internetradio och livetitlar](./internet-radio).
+_Titel - Station_. Se [Internetradio och aktuell låttitel](./internet-radio).
 
-## Direktiv UMS skriver själv
+## Direktiv som UMS skriver automatiskt
 
-Du behöver inte redigera spellistor för hand. När din kontrollpunkt anger konstverk, ett betyg eller
-titelordning, skriver UMS motsvarande rad i spellistfilen. Varje direktiv ersätts
-individuellt, så att sätta ett skydd stör aldrig ett betyg och tvärtom, och att ta bort en
-värde tar bara bort sin linje.
+Du behöver inte redigera spellistor för hand. När du anger en omslagsbild, ett betyg eller titelordningen i kontrollpunkten skriver UMS motsvarande rad i spellistan. Varje direktiv uppdateras för sig. Om du byter omslagsbild påverkas inte betyget och tvärtom. Om du tar bort ett värde försvinner bara dess rad.
 
-Konstverk skrivs först efter att bilden faktiskt har laddats, så en trasig adress lämnar den
-fil orörd istället för att lagra en död länk.
+UMS skriver bildens adress först när bilden har lästs in. Om adressen inte fungerar lämnas filen oförändrad.
