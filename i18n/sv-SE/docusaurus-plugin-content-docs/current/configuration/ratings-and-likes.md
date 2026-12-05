@@ -1,66 +1,46 @@
-# Betyg och likes
+# Betyg och gillamarkeringar
 
-UMS kan komma ihåg hur du betygsätter din musik, från noll till fem stjärnor, och kontrollpunkter som erbjuder
-betygsknappar kan ställa in och ändra dessa värden medan du lyssnar.
+UMS kan spara dina musikbetyg på en skala från noll till fem stjärnor. Om kontrollpunkten har knappar för betyg kan du sätta och ändra dem medan du lyssnar.
 
-Gillar är inte en separat mekanism. En **gillar är ett betyg på fem stjärnor**, en **ogillar är noll**. Om
-din kontrollpunkt visar ett hjärta istället för stjärnor, den skriver samma värde på samma plats,
-varför de två aldrig motsäger varandra.
+Gillamarkeringar använder samma betygsskala. **Gilla motsvarar fem stjärnor** och **ogilla motsvarar noll**. Om din kontrollpunkt visar ett hjärta i stället för stjärnor sparas samma värde på samma plats. Därför överensstämmer betyget och hjärtmarkeringen alltid.
 
-## Där ett betyg hålls
+## Var betyget sparas
 
-Betyget finns i UMS-databasen, bifogat till objektet snarare än till filen. Det har två
-konsekvenser värda att veta:
+Betyget sparas i UMS-databasen och knyts där till objektet. Det är oberoende av filen. Det innebär två saker:
 
-- Det fungerar för saker som inte har någonstans att lagra sina egna betyg - en internetradiostation,
-  till exempel, eller ett ljudformat vars taggar inte har något betygsfält.
-- Den är oberoende av filen, så att tagga om din samling med ett annat verktyg skrivs inte över
-  vad du betygsatt i UMS.
+- Du kan även betygsätta sådant som saknar egna betygsfält, till exempel en internetradiostation eller en ljudfil vars taggar inte stöder betyg.
+- Om du redigerar samlingens taggar med ett annat verktyg behålls betygen du har satt i UMS.
 
-Om du hellre vill ha betyget i filerna också, så att andra program kan se det, så kan UMS
-skriv det i taggen när du betygsätter något:
+Vill du att även andra program ska kunna läsa betygen kan du låta UMS skriva till filens tagg när du betygsätter något:
 
 ```
 # Skriv även betyget i filens tagg. Av som standard.
 audio_update_rating_tag = TRUE
 ```
 
-Detta gäller bara för filer som kan ha ett betyg, och bara från det ögonblick du slår på det - det gör det
-inte gå tillbaka och skriv ut betyg du ställt in tidigare.
+Det gäller bara filer som har stöd för betyg, och först från det att du aktiverar inställningen. Tidigare betyg skrivs inte till filerna i efterhand.
 
-Ett betyg som måste överleva en ombyggd databas, eller resa med en spellista som du kopierar någon annanstans,
-hör hemma i spellistfilen istället. Se [Playlist-direktiv](./playlist-directives).
+Om du vill behålla ett betyg när databasen byggs om, eller ta med det när du kopierar en spellista, kan du lagra det i själva spellistfilen. Se [Direktiv för spellistor](./playlist-directives).
 
 ## Mappen Mina album
 
-Album du har gillat samlas i en mapp som heter **Mina album**. Den fylls automatiskt:
-gilla ett album och det dyker upp, ta bort liken och det är borta igen.
+Album du har gillat samlas i en mapp som heter **Mina album**. Mappen uppdateras automatiskt. Ett album visas när du gillar det och försvinner när du tar bort gillamarkeringen.
 
-Som standard finns mappen inne i mediebiblioteket med de andra ljudmapparna. Om du sträcker dig efter
-det ofta kan du visa det på översta nivån istället:
+Som standard ligger mappen tillsammans med övriga ljudmappar i mediebiblioteket. Om du använder den ofta kan du låta den visas på översta nivån:
 
 ```
 # Visa mina album i rotmappen. Av som standard.
 audio_likes_visible_root = TRUE
 ```
 
-## Söker efter betyg
+## Sök efter betyg
 
-UMS tillkännager betyget som en av fastigheterna det går att söka på, så en kontrollpunkt kan fråga
-för det på samma sätt som det ber om en titel eller en artist. En begäran om allt med fem stjärnor
-hittar vad mappen Mina album visar; alla andra värden fungerar också.
+UMS anger betyg som en sökbar egenskap. En kontrollpunkt kan därför söka på betyg på samma sätt som den söker på titel eller artist. En sökning efter fem stjärnor ger träff på det som visas i mappen Mina album. Det går också att söka efter andra betyg.
 
-Sökningen matchar ett **exakt** värde. Det finns inget sätt att be om "fyra stjärnor eller bättre" i en
-begäran — en kontrollpunkt som erbjuder ett sådant filter måste fråga efter varje värde separat och sätta
-svarar tillsammans själv.
+Sökningen matchar ett **exakt** värde. Det går inte att söka efter ”minst fyra stjärnor” med en enda fråga. En kontrollpunkt med ett sådant filter måste söka efter varje betyg för sig och sammanställa resultaten.
 
-Betygen läses från databasen, så sökningen hittar också objekt som inte har något betyg i sin
-fil, såsom radiostationer.
+Betygen hämtas från databasen. Därför hittar sökningen även objekt som saknar ett betyg i själva filen, till exempel radiostationer.
 
-## Säkerhetskopierar dem
+## Säkerhetskopiera betygen
 
-Eftersom betyg och likes finns i databasen är de värda att ha en kopia av innan något annat
-drastiskt händer med det. UMS kan dela ut och ta in dem igen, vilket också gör det möjligt att
-flytta dem till en annan installation. Den
-[UMS UPnP-tjänst](./ums-extended-service) listar de åtgärder som en kontrollpunkt använder för
-det.
+Betyg och gillamarkeringar sparas i databasen. Det är klokt att säkerhetskopiera dem inför större ändringar. UMS kan exportera och importera dem, så att du även kan flytta dem till en annan installation. I avsnittet om [UMS UPnP-tjänst](./ums-extended-service) beskrivs de åtgärder som kontrollpunkten använder för detta.
