@@ -3,6 +3,6 @@
   "position": "",
   "link": {
     "type": "genererat index",
-    "description": "De flesta operativsystem/miljöer behöver inte dokumentation för installation. Det här avsnittet är för dem som gör det."
+    "description": "På de flesta operativsystem och i de flesta miljöer behövs ingen installationsguide. Här beskrivs de fall där särskilda anvisningar behövs."
   }
 }
