@@ -1,59 +1,46 @@
 # RadioBrowser
 
-Att lägga till en internetradiostation i en spellista innebär normalt att man letar efter dess streamadress
-somewhere on the web and pasting it into a file. UMS can take that step off your hands: it is
-ansluten till **RadioBrowser**, en community-underhållen katalog över internetradiostationer, och kan
-search it and add a station for you.
+När du lägger till en internetradiostation i en spellista behöver du vanligtvis leta upp strömmens adress på nätet och klistra in den i en fil. UMS kan göra det åt dig via **RadioBrowser**, en katalog över internetradiostationer som underhålls av användarna. UMS kan söka i katalogen och lägga till den station du väljer.
 
-Det finns inget att konfigurera. Katalogen används på begäran, och endast när du ber om det.
+Det finns inget att konfigurera. UMS använder katalogen först när du ber om det.
 
-## Att hitta en station
+## Hitta en station
 
-Om din kontrollpunkt erbjuder en stationssökning frågar den UMS och UMS frågar RadioBrowser.
-Stationer kan minskas med
+När du söker efter stationer från kontrollpunkten skickas sökningen till UMS, som i sin tur frågar RadioBrowser.
+Du kan begränsa sökningen efter
 
 - namn
 - land
 - språk
 - tagg, till exempel en genre eller ett tema
 
-Vilken av dessa din kontrollpunkt låter dig använda, och hur den presenterar dem, är upp till kontrollen
-punkt. UMS tillhandahåller även möjliga värden för landet, språk och taggfilter, så en sådan
-sökrutan kan erbjuda dem som en lista istället för att få dig att skriva dem.
+Kontrollpunkten avgör vilka filter du kan använda och hur de visas. UMS tillhandahåller också möjliga värden för land, språk och taggar. Det gör att du kan välja från en lista i sökrutan.
 
-Långa resultatlistor hämtas i portioner, så en bred sökning behöver inte överföras i ett
-gå.
+Långa träfflistor hämtas i delar, så alla resultat från en bred sökning behöver inte överföras samtidigt.
 
-## Lägga till en station
+## Lägg till en station
 
-När du väljer en station, skriver UMS en komplett post i spellistan du valde – inte bara
-adress:
+När du väljer en station skriver UMS en fullständig post i den valda spellistan. Posten innehåller följande:
 
 - **strömningsadressen**
 - **stationsnamnet**, eller en egen titel om din kontrollpunkt låter dig ange en
 - **stationslogotypen**, så att posten har en bild istället för en standardikon
 - **stationsidentifieraren** från katalogen
 
-Den sista är den intressanta delen. Den stannar i spellistfilen som en
-[`#RADIOBROWSERUUID:` direktiv](./playlist-directives), vilket innebär att posten förblir kopplad till
-katalogposten den kom ifrån. UMS använder den anslutningen för att fylla i detaljer som streamen själv gör
-inte avslöja, såsom genren och bithastigheten.
+Identifieraren är särskilt användbar. Den sparas i spellistfilen med [direktivet `#RADIOBROWSERUUID:`](./playlist-directives). På så sätt behåller spellistan kopplingen till posten i stationskatalogen. UMS kan då hämta uppgifter från katalogen som strömmen saknar, till exempel genre och bithastighet.
 
-Resultatet är en spellistfil som fortfarande läser som en vanlig spellista och fungerar i vilken annan spelare som helst:
+Filen går fortfarande att läsa som en vanlig spellista och fungerar i andra spelare:
 
 ```text
 #EXTM3U
-#EXTINF:-1,Jazzradio
+#EXTINF:-1,Jazz Radio
 #EXTIMG:https://example.com/logos/jazzradio.png
 #RADIOBROWSERUUID:962cf2e0-0601-11e8-ae97-52543be04c81
 http://stream.example.com/jazz.mp3
 ```
 
-Du kan skriva en sådan post för hand också, om du känner till stationens identifierare. Lämnar
-Directing out kostar dig bara de extra detaljerna; själva stationen spelar åt båda hållen.
+Du kan också skriva posten för hand om du känner till stationens identifierare. Om du utelämnar direktivet går stationen fortfarande att spela upp. Det är bara de extra uppgifterna som uteblir.
 
 ## Efteråt
 
-Stationen beter sig som alla andra poster i spellistan från och med då. Du kan betygsätta den, byta ut den
-bild och korrigera hur dess livetitlar läses; se
-[Internetradio och livetitlar](./internet-radio).
+När stationen har lagts till fungerar den som andra poster i spellistan. Du kan betygsätta stationen, byta bild och justera hur låttitlarna tolkas. Se [Internetradio och aktuell låttitel](./internet-radio).
