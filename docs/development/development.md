@@ -35,7 +35,7 @@ If you want to make changes to our web browser interfaces, you will also need to
 
 In VS Code, you can go into the `Command Palette` and filter on `Debug: Select and Start Debugging` and select `Launch web interface`. It will automatically reload any changes you make to the React files.
 
-With the Java server running, open a terminal in the `react-client` folder and run `yarn` to install the dependencies. Then run the command for the interface you want to work on:
+With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
 
 * `yarn dev` starts the web settings interface.
 * `yarn dev:player` starts the web player.
