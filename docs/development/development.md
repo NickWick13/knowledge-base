@@ -37,8 +37,8 @@ In VS Code, you can go into the `Command Palette` and filter on `Debug: Select a
 
 With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
 
-* `yarn dev` starts the web settings interface.
-* `yarn dev:player` starts the web player.
+* `npm run dev` starts the web settings interface.
+* `npm run dev:player` starts the web player.
 
 Each command opens the interface in your browser and reloads it when you edit the React files.
 
